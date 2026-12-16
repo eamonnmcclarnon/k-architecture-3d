@@ -17,8 +17,8 @@ import {
   generateRandomChanghoji,
   makeOrnId
 } from './changhojiPresets.js';
-import { downloadSTL } from './stlExporter.js';
 import { initChanghojiInspiration } from './changhojiInspiration.js';
+import { initExportModal } from './exportModal.js';
 
 // ============================================================================
 // Application State
@@ -1044,14 +1044,20 @@ document.getElementById('btn-next-fact').addEventListener('click', () => {
   document.getElementById('fun-fact-text').textContent = CHANGHOJI_FACTS[state.factIndex];
 });
 
-// Export STL & Photo
-document.getElementById('btn-export-stl').addEventListener('click', () => {
-  const prevSel = state.selectedId;
-  if (prevSel) selectionRing.visible = false;
-  const filename = `changhoji-${state.presetKey || 'design'}-${state.frame.width}x${state.frame.height}mm.stl`;
-  downloadSTL(screenGroup, filename);
-  if (prevSel) selectionRing.visible = true;
-  showToast(`⬇️ Downloaded ${filename}! Ready for 3D printing.`);
+// Export STL (Local Download & Teacher Upload) & Photo
+let prevSelectionVis = false;
+initExportModal({
+  activity: 'changhoji',
+  getRootGroup: () => screenGroup,
+  getBaseSlug: () => `changhoji-${state.presetKey || 'design'}-${state.frame.width}x${state.frame.height}mm`,
+  beforeExport: () => {
+    prevSelectionVis = selectionRing.visible;
+    selectionRing.visible = false;
+  },
+  afterExport: () => {
+    selectionRing.visible = prevSelectionVis;
+  },
+  showToast
 });
 
 document.getElementById('btn-snapshot').addEventListener('click', () => {

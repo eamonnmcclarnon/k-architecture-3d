@@ -422,6 +422,51 @@
     </div>
   </div>
 
+  <!-- Export .STL Modal (Download Locally or Send to Teacher) -->
+  <div class="modal-backdrop hidden" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card export-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="export-modal-title">⬇️ Export Your 3D Model (.STL)</h2>
+          <p class="modal-sub">Save your Changhoji screen to your computer or send it straight to your teacher for 3D printing!</p>
+        </div>
+        <button class="close-btn" id="btn-close-export" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body export-modal-body">
+        <div class="export-fields">
+          <label class="field-group">
+            <span>Your Name (이름)</span>
+            <input type="text" id="inp-student-name" placeholder="e.g. Minjun or Emma" maxlength="32" />
+          </label>
+          <label class="field-group">
+            <span>Class / Group <small>(optional)</small></span>
+            <input type="text" id="inp-student-class" placeholder="e.g. 4A" maxlength="20" />
+          </label>
+        </div>
+
+        <div class="filename-pill">
+          📄 File name: <strong id="export-filename-preview">changhoji-66x94mm.stl</strong>
+        </div>
+
+        <div class="export-options-grid">
+          <button type="button" class="export-option-card local-opt" id="btn-export-local">
+            <span class="exp-opt-icon">💻</span>
+            <span class="exp-opt-title">Download to Computer</span>
+            <span class="exp-opt-desc">Save the .STL file to your Downloads folder</span>
+          </button>
+
+          <button type="button" class="export-option-card upload-opt" id="btn-export-upload">
+            <span class="exp-opt-icon">☁️</span>
+            <span class="exp-opt-title">Send to Teacher</span>
+            <span class="exp-opt-desc">Upload directly to your teacher’s 3D print folder</span>
+          </button>
+        </div>
+
+        <div class="export-status hidden" id="export-status"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast"></div>
 
   <script type="module" src="js/changhojiApp.js"></script>

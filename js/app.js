@@ -16,8 +16,8 @@ import {
   generateRandomPreset,
   makeStampId
 } from './presets.js';
-import { downloadSTL } from './stlExporter.js';
 import { initInspirationModal } from './inspiration.js';
+import { initExportModal } from './exportModal.js';
 
 // ============================================================================
 // Application State
@@ -1003,22 +1003,22 @@ document.getElementById('btn-next-fact').addEventListener('click', () => {
 });
 
 // ============================================================================
-// Export STL & Snapshot
+// Export STL (Local Download & Teacher Upload) & Snapshot
 // ============================================================================
-function triggerSTLExport() {
-  const prevSel = state.selectedId;
-  if (prevSel) {
+let prevSelectionVis = false;
+initExportModal({
+  activity: 'sumaksae',
+  getRootGroup: () => tileGroup,
+  getBaseSlug: () => `sumaksae-${state.presetKey || 'design'}-${state.base.diameter}mm`,
+  beforeExport: () => {
+    prevSelectionVis = selectionRing.visible;
     selectionRing.visible = false;
-  }
-  const filename = `sumaksae-${state.presetKey || 'design'}-${state.base.diameter}mm.stl`;
-  downloadSTL(tileGroup, filename);
-  if (prevSel) {
-    selectionRing.visible = true;
-  }
-  showToast(`⬇️ Downloaded ${filename}! Ready for 3D printing.`);
-}
-
-document.getElementById('btn-export-stl').addEventListener('click', triggerSTLExport);
+  },
+  afterExport: () => {
+    selectionRing.visible = prevSelectionVis;
+  },
+  showToast
+});
 
 document.getElementById('btn-snapshot').addEventListener('click', () => {
   const prevVisible = selectionRing.visible;

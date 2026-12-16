@@ -1326,6 +1326,165 @@ input[type="range"] {
   text-decoration: underline;
 }
 
+/* Export .STL Modal */
+.export-modal-card {
+  max-width: 560px;
+}
+
+.export-modal-body {
+  gap: 14px;
+}
+
+.export-fields {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 10px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.field-group small {
+  font-weight: 700;
+  color: #9c9488;
+}
+
+.field-group input[type="text"] {
+  border: 2px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--panel-soft);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.field-group input[type="text"]:focus {
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.filename-pill {
+  background: #f6f3eb;
+  border: 1.5px dashed #d6cec0;
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.filename-pill strong {
+  color: var(--text);
+}
+
+.export-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.export-option-card {
+  border: 2.5px solid var(--border);
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-family: inherit;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.export-option-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(39, 37, 34, 0.10);
+}
+
+.export-option-card:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.export-option-card.local-opt:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: #f5f9ff;
+}
+
+.export-option-card.upload-opt {
+  border-color: #f0c2b0;
+  background: #fff9f6;
+}
+
+.export-option-card.upload-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #fff1eb;
+}
+
+.exp-opt-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.exp-opt-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exp-opt-desc {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.export-status {
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.export-status.success {
+  background: #e8f7ef;
+  border: 1.5px solid #a7dfc2;
+  color: #156e43;
+}
+
+.export-status.loading {
+  background: #eef5ff;
+  border: 1.5px solid #bfd7ff;
+  color: #1f4f99;
+}
+
+.export-status.warn {
+  background: #fff8e6;
+  border: 1.5px solid #f0d48a;
+  color: #7c5600;
+}
+
+.export-status.error {
+  background: #fff1f1;
+  border: 1.5px solid #f5bcbc;
+  color: #b52b2b;
+}
+
 /* Responsive tweaks for smaller Chromebooks */
 @media (max-width: 1060px) {
   .studio-main {
@@ -1339,5 +1498,9 @@ input[type="range"] {
 @media (max-width: 720px) {
   .insp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .export-fields,
+  .export-options-grid {
+    grid-template-columns: 1fr;
   }
 }
