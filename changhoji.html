@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Architecture 3D Design · Changhoji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <a href="index.html" class="home-btn" title="Back to Activities">← Home</a>
+        <div class="brand-icon" style="background: linear-gradient(135deg, #3c8d7a, #5ab39d);" aria-hidden="true">🪟</div>
+        <div class="brand-text">
+          <div class="brand-title">K-Architecture 3D Design</div>
+          <div class="brand-sub">Changhoji (창호지) Studio</div>
+        </div>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Starter Templates">
+        <button class="preset-btn" data-preset="ttisal" title="Classic Hanok Tti-sal Lattice">
+          <span>🪟</span> Tti-sal
+        </button>
+        <button class="preset-btn active" data-preset="kkotsal" title="Temple Kkot-sal Flower Lattice">
+          <span>🌸</span> Kkot-sal
+        </button>
+        <button class="preset-btn" data-preset="hex" title="Turtle Shell Hexagonal Lattice">
+          <span>🐢</span> Turtle Hex
+        </button>
+        <button class="preset-btn" data-preset="diamond" title="Diagonal Star Lattice">
+          <span>🔷</span> Star Grid
+        </button>
+        <button class="preset-btn" data-preset="taegeuk" title="Korean Taegeuk Screen">
+          <span>🇰🇷</span> Taegeuk
+        </button>
+        <button class="preset-btn" data-preset="blank" title="Empty Window Frame">
+          <span>⬜</span> Blank
+        </button>
+        <button class="preset-btn surprise-btn" id="btn-surprise" title="Generate a fun random Changhoji screen!">
+          <span>🎲</span> Surprise Me!
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↩</button>
+        <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↪</button>
+        <button class="action-btn insp-btn" id="btn-inspiration" title="See real Korean Changhoji &amp; lattice photos">
+          🖼️ Inspiration
+        </button>
+        <button class="action-btn secondary" id="btn-snapshot" title="Save a picture of your screen">
+          📸 Photo
+        </button>
+        <button class="action-btn primary" id="btn-export-stl" title="Download 3D printable STL file">
+          ⬇️ Export .STL
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Studio -->
+    <main class="studio-main">
+      <!-- Left Panel -->
+      <aside class="panel left-panel">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="lattice" role="tab">🪟 Lattice</button>
+          <button class="tab-btn" data-tab="ornaments" role="tab">🌸 Shapes</button>
+          <button class="tab-btn" data-tab="frame" role="tab">🏮 Frame</button>
+        </div>
+
+        <!-- TAB 1: Lattice Pattern -->
+        <div class="tab-content active" id="tab-lattice">
+          <div class="section-card">
+            <div class="section-header"><span>Lattice Style (문살)</span></div>
+            <div class="rim-grid" id="lattice-style-grid">
+              <button class="rim-btn" data-pattern="grid">▦ Grid</button>
+              <button class="rim-btn" data-pattern="ttisal">🪟 Tti-sal</button>
+              <button class="rim-btn active" data-pattern="diagonal">🔷 Diagonal</button>
+              <button class="rim-btn" data-pattern="combo">✳️ Star Grid</button>
+              <button class="rim-btn" data-pattern="hex">🐢 Turtle Hex</button>
+              <button class="rim-btn" data-pattern="none">⬜ Open</button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><span>Grid Spacing &amp; Bars</span></div>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Columns</span>
+                <strong id="val-cols">3</strong>
+              </div>
+              <input type="range" id="inp-cols" min="2" max="7" step="1" value="3" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Rows</span>
+                <strong id="val-rows">5</strong>
+              </div>
+              <input type="range" id="inp-rows" min="2" max="9" step="1" value="5" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Bar Width</span>
+                <strong id="val-bar-w">2.2 mm</strong>
+              </div>
+              <input type="range" id="inp-bar-w" min="1.6" max="4.4" step="0.2" value="2.2" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Bar Height</span>
+                <strong id="val-bar-h">3.2 mm</strong>
+              </div>
+              <input type="range" id="inp-bar-h" min="2.0" max="6.0" step="0.2" value="3.2" />
+            </label>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><span>Center Medallion (중앙 틀)</span></div>
+            <div class="rim-grid" id="medallion-grid">
+              <button class="rim-btn" data-medallion="none">🚫 None</button>
+              <button class="rim-btn" data-medallion="circle">⭕ Circle</button>
+              <button class="rim-btn active" data-medallion="diamond">🔷 Diamond</button>
+              <button class="rim-btn" data-medallion="octagon">🛑 Octagon</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Ornaments -->
+        <div class="tab-content" id="tab-ornaments">
+          <div class="section-card">
+            <div class="section-header">
+              <span>Placement Symmetry</span>
+              <span class="badge-mini" id="active-symmetry-label">1× Single</span>
+            </div>
+            <div class="symmetry-grid" style="grid-template-columns: repeat(2, 1fr);" id="spawn-symmetry-grid">
+              <button class="sym-btn active" data-sym="single">1× Single</button>
+              <button class="sym-btn" data-sym="mirrorX">2× Left / Right</button>
+              <button class="sym-btn" data-sym="mirrorZ">2× Top / Bottom</button>
+              <button class="sym-btn" data-sym="corners4">4× All Corners</button>
+            </div>
+          </div>
+
+          <div class="shape-sections" id="ornament-palette-container">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 3: Frame, Wood & Hanji Paper -->
+        <div class="tab-content" id="tab-frame">
+          <div class="section-card">
+            <div class="section-header"><span>Window Frame (창틀)</span></div>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Width</span>
+                <strong id="val-win-w">66 mm</strong>
+              </div>
+              <input type="range" id="inp-win-w" min="48" max="96" step="2" value="66" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Height</span>
+                <strong id="val-win-h">94 mm</strong>
+              </div>
+              <input type="range" id="inp-win-h" min="54" max="116" step="2" value="94" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Border Width</span>
+                <strong id="val-border-w">5.5 mm</strong>
+              </div>
+              <input type="range" id="inp-border-w" min="3.5" max="9.0" step="0.5" value="5.5" />
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-label">
+                <span>Frame Thickness</span>
+                <strong id="val-frame-h">4.6 mm</strong>
+              </div>
+              <input type="range" id="inp-frame-h" min="3.0" max="7.0" step="0.2" value="4.6" />
+            </label>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-rounded" />
+              <span class="toggle-text">✨ Rounded Corners</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-loop" />
+              <span class="toggle-text">🔑 Suncatcher Hanging Loop</span>
+            </label>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><span>Wood &amp; 3D Print Style</span></div>
+            <div class="material-grid" id="material-grid">
+              <button class="mat-btn active" data-mat="pine">
+                <span class="mat-swatch" style="background:#C28D59;"></span>
+                <span>Hanok Pine<small>소나무</small></span>
+              </button>
+              <button class="mat-btn" data-mat="walnut">
+                <span class="mat-swatch" style="background:#5C3D28;"></span>
+                <span>Dark Walnut<small>호두나무</small></span>
+              </button>
+              <button class="mat-btn" data-mat="dancheong">
+                <span class="mat-swatch" style="background:#B94132;"></span>
+                <span>Palace Red<small>단청 홍색</small></span>
+              </button>
+              <button class="mat-btn" data-mat="celadon">
+                <span class="mat-swatch" style="background:#6E9E8D;"></span>
+                <span>Celadon<small>청자</small></span>
+              </button>
+              <button class="mat-btn" data-mat="filament">
+                <span class="mat-swatch" id="filament-preview-swatch" style="background:#3B82F6;"></span>
+                <span>3D Filament<small>PLA Color</small></span>
+              </button>
+            </div>
+
+            <div class="filament-picker hidden" id="filament-picker">
+              <div class="mini-label">Pick PLA Filament Color:</div>
+              <div class="color-dots" id="filament-colors">
+                <button class="color-dot active" data-color="#3B82F6" style="background:#3B82F6;"></button>
+                <button class="color-dot" data-color="#EF4444" style="background:#EF4444;"></button>
+                <button class="color-dot" data-color="#10B981" style="background:#10B981;"></button>
+                <button class="color-dot" data-color="#F59E0B" style="background:#F59E0B;"></button>
+                <button class="color-dot" data-color="#8B5CF6" style="background:#8B5CF6;"></button>
+                <button class="color-dot" data-color="#F3F4F6" style="background:#F3F4F6;"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><span>Changhoji Paper (한지)</span></div>
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-hanji" checked />
+              <span class="toggle-text">📄 Preview Hanji Paper</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-lantern" />
+              <span class="toggle-text">🏮 Warm Lantern Glow</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-printable-back" />
+              <span class="toggle-text">🖨️ Include 0.6mm Printable Backing</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="inp-grid" checked />
+              <span class="toggle-text">📐 Show 10mm Workplane Grid</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center 3D Viewport -->
+      <section class="viewport-wrap" id="viewport-wrap">
+        <div id="canvas-container" class="canvas-container"></div>
+
+        <div class="hud-pill hud-top-left">
+          💡 <strong>Drag</strong> any flower or ornament on the screen · <strong>Drag</strong> outside to orbit 3D
+        </div>
+
+        <div class="hud-pill hud-top-right">
+          <span class="status-dot"></span>
+          <span id="print-dims">66 × 94 × 4.8 mm</span>
+          <span class="print-ok">✓ Flat Back · Ready</span>
+        </div>
+
+        <div class="hud-fact">
+          <span class="fact-icon">🪟</span>
+          <span id="fun-fact-text">Changhoji (창호지) is traditional Korean mulberry paper glued onto wooden lattice windows so soft, warm sunlight glows inside!</span>
+          <button class="fact-next" id="btn-next-fact" title="Next fun fact">Next →</button>
+        </div>
+
+        <div class="camera-bar">
+          <button class="cam-btn" id="cam-3d">📐 3D View</button>
+          <button class="cam-btn" id="cam-top">🎯 Top (2D)</button>
+          <button class="cam-btn" id="cam-side">📏 Side Depth</button>
+          <button class="cam-btn" id="cam-lantern">🏮 Lantern Glow</button>
+          <button class="cam-btn" id="cam-spin">🔄 Spin</button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Ornament Inspector & List -->
+      <aside class="panel right-panel">
+        <div id="inspector-card" class="section-card inspector-card hidden">
+          <div class="inspector-header">
+            <div class="inspector-title">
+              <span id="insp-icon">🌸</span>
+              <div>
+                <div id="insp-name" class="insp-name-text">Kkot-sal Lotus</div>
+                <div id="insp-ko" class="insp-ko-text">꽃살 연꽃</div>
+              </div>
+            </div>
+            <button class="mini-danger-btn" id="btn-delete-orn" title="Delete shape (Del)">🗑️</button>
+          </div>
+
+          <div class="mini-label">Symmetry</div>
+          <div class="symmetry-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 8px;" id="insp-symmetry-grid">
+            <button class="sym-btn" data-sym="single">1×</button>
+            <button class="sym-btn" data-sym="mirrorX">L/R</button>
+            <button class="sym-btn" data-sym="mirrorZ">T/B</button>
+            <button class="sym-btn" data-sym="corners4">4×</button>
+          </div>
+
+          <label class="slider-row">
+            <div class="slider-label">
+              <span>Width</span>
+              <strong id="val-size-x">16 mm</strong>
+            </div>
+            <input type="range" id="inp-size-x" min="2" max="48" step="0.5" value="16" />
+          </label>
+
+          <label class="slider-row">
+            <div class="slider-label">
+              <span>Length</span>
+              <strong id="val-size-z">16 mm</strong>
+            </div>
+            <input type="range" id="inp-size-z" min="2" max="56" step="0.5" value="16" />
+          </label>
+
+          <label class="slider-row">
+            <div class="slider-label">
+              <span>Thickness</span>
+              <strong id="val-height">4.5 mm</strong>
+            </div>
+            <input type="range" id="inp-height" min="2.0" max="8.0" step="0.2" value="4.5" />
+          </label>
+
+          <label class="slider-row">
+            <div class="slider-label">
+              <span>Rotate</span>
+              <strong id="val-rot">0°</strong>
+            </div>
+            <input type="range" id="inp-rot" min="-180" max="180" step="5" value="0" />
+          </label>
+
+          <div class="quick-btn-row">
+            <button class="small-btn" id="btn-center-orn" title="Move to exact center">🎯 Center</button>
+            <button class="small-btn" id="btn-rotate-45" title="Turn 45 degrees">↻ +45°</button>
+            <button class="small-btn" id="btn-dup-orn" title="Make a copy">📋 Copy</button>
+          </div>
+        </div>
+
+        <div id="inspector-empty" class="section-card empty-inspector">
+          <div class="empty-emoji">🌸</div>
+          <div class="empty-title">Click an Ornament!</div>
+          <div class="empty-desc">
+            Click any flower or shape on your Changhoji screen to move, resize, rotate, or mirror it to all 4 corners.
+          </div>
+        </div>
+
+        <div class="section-card parts-card">
+          <div class="section-header">
+            <span>Ornaments (<span id="parts-count">0</span>)</span>
+            <button class="text-btn danger" id="btn-clear-orns">Clear All</button>
+          </div>
+          <div class="parts-list" id="parts-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Inspiration Gallery Modal -->
+  <div class="modal-backdrop hidden" id="inspiration-modal" role="dialog" aria-modal="true" aria-labelledby="insp-modal-title">
+    <div class="modal-card insp-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="insp-modal-title">🖼️ Real Changhoji &amp; Lattice Inspiration · 창호지 갤러리</h2>
+          <p class="modal-sub">Explore real Korean hanok windows, temple flower doors, and palace latticework! Click any photo to zoom.</p>
+        </div>
+        <button class="close-btn" id="btn-close-insp" aria-label="Close">✕</button>
+      </div>
+
+      <div class="insp-toolbar">
+        <div class="insp-tabs" id="insp-tabs"></div>
+      </div>
+
+      <div class="modal-body insp-modal-body">
+        <div class="insp-intro-bar">
+          <span id="insp-intro"></span>
+          <button class="action-btn primary small-cta" id="btn-insp-try-preset">✨ Try Starter</button>
+        </div>
+        <div class="insp-grid" id="insp-grid"></div>
+      </div>
+
+      <div class="modal-footer insp-footer">
+        <span class="insp-credit">Photos via Wikimedia Commons (CC / Public Domain)</span>
+        <div class="insp-footer-actions">
+          <input type="file" id="inp-local-photo" accept="image/*" multiple class="hidden" />
+          <button class="action-btn secondary" id="btn-add-local-photo">📁 Add Local Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoomed Photo Lightbox -->
+  <div class="lightbox-backdrop hidden" id="insp-lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button class="close-btn lightbox-close" id="lb-close" aria-label="Close">✕</button>
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lb-title"></strong>
+        <p id="lb-desc"></p>
+        <a id="lb-link" href="#" target="_blank" rel="noopener noreferrer">View on Wikimedia Commons ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="js/changhojiApp.js"></script>
+</body>
+</html>

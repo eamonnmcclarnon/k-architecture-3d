@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Architecture 3D Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <div class="landing-shell">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="course-badge">🇰🇷 Korean Architecture · CAD &amp; 3D Printing</div>
+      <h1 class="hero-title">K-Architecture 3D Design</h1>
+      <p class="hero-sub">
+        Pick an activity below to explore traditional Korean architecture, brainstorm your own 3D design, and get ready to 3D print!
+      </p>
+    </header>
+
+    <!-- Two Activity Cards -->
+    <main class="activities-grid">
+      <!-- Activity 1: Sumaksae Designer -->
+      <a href="sumaksae.html" class="activity-card active-card" id="card-sumaksae">
+        <div class="card-top-row">
+          <span class="activity-pill ready">✨ Activity 1 · Ready</span>
+          <span class="ko-tag">수막새</span>
+        </div>
+
+        <div class="art-stage sumaksae-stage" aria-hidden="true">
+          <!-- Illustrated Sumaksae Round Roof Tile SVG -->
+          <svg class="art-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="80" r="68" fill="#636872" stroke="#484C54" stroke-width="4" />
+            <circle cx="80" cy="80" r="57" fill="#777D88" stroke="#9AA0AA" stroke-width="2.5" />
+            <!-- Subtle lotus petals -->
+            <g fill="#8F96A2" stroke="#555A63" stroke-width="1.8">
+              <ellipse cx="80" cy="39" rx="9" ry="15" />
+              <ellipse cx="80" cy="121" rx="9" ry="15" />
+              <ellipse cx="39" cy="80" rx="15" ry="9" />
+              <ellipse cx="121" cy="80" rx="15" ry="9" />
+              <ellipse cx="51" cy="51" rx="9" ry="15" transform="rotate(-45 51 51)" />
+              <ellipse cx="109" cy="51" rx="9" ry="15" transform="rotate(45 109 51)" />
+              <ellipse cx="51" cy="109" rx="9" ry="15" transform="rotate(45 51 109)" />
+              <ellipse cx="109" cy="109" rx="9" ry="15" transform="rotate(-45 109 109)" />
+            </g>
+            <!-- Center medallion with Silla Smile -->
+            <circle cx="80" cy="80" r="24" fill="#D95D39" stroke="#B44626" stroke-width="2.5" />
+            <path d="M68 75 Q72 71 76 75" stroke="#FFF4EB" stroke-width="3" stroke-linecap="round" />
+            <path d="M84 75 Q88 71 92 75" stroke="#FFF4EB" stroke-width="3" stroke-linecap="round" />
+            <path d="M69 85 Q80 95 91 85" stroke="#FFF4EB" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title">Sumaksae Designer</h2>
+          <p class="card-desc">
+            Design your own round Korean roof-end tile! Mix lotus petals, Silla smiles, Dokkaebi faces, or Taegeukgi patterns in 3D, then export your <code>.STL</code>.
+          </p>
+          <div class="feature-chips">
+            <span class="chip">🪷 Lotus &amp; Dokkaebi</span>
+            <span class="chip">🔄 Radial Symmetry</span>
+            <span class="chip">⬇️ .STL Export</span>
+          </div>
+        </div>
+
+        <div class="card-cta">
+          <span class="cta-btn primary">Launch Sumaksae Studio →</span>
+        </div>
+      </a>
+
+      <!-- Activity 2: Changhoji Designer -->
+      <a href="changhoji.html" class="activity-card active-card jade-card" id="card-changhoji">
+        <div class="card-top-row">
+          <span class="activity-pill ready">✨ Activity 2 · Ready</span>
+          <span class="ko-tag jade">창호지</span>
+        </div>
+
+        <div class="art-stage changhoji-stage" aria-hidden="true">
+          <!-- Illustrated Hanok Changhoji Lattice Window SVG -->
+          <svg class="art-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Wooden Hanok Window Frame -->
+            <rect x="24" y="18" width="112" height="124" rx="8" fill="#FFFDF6" stroke="#8A5A36" stroke-width="8" />
+            <!-- Warm glowing Hanji paper tint -->
+            <rect x="30" y="24" width="100" height="112" rx="3" fill="#FDF6E3" />
+            <!-- Traditional Munsal Lattice Grid -->
+            <g stroke="#9E6B43" stroke-width="4">
+              <line x1="63" y1="22" x2="63" y2="138" />
+              <line x1="97" y1="22" x2="97" y2="138" />
+              <line x1="28" y1="54" x2="132" y2="54" />
+              <line x1="28" y1="80" x2="132" y2="80" />
+              <line x1="28" y1="106" x2="132" y2="106" />
+            </g>
+            <!-- Decorative Diamond Flower Lattice (Kkot-sal) in center -->
+            <polygon points="80,58 102,80 80,102 58,80" fill="#E8F3EE" stroke="#3C8D7A" stroke-width="3.5" />
+            <circle cx="80" cy="80" r="8" fill="#D95D39" />
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title">Changhoji Designer</h2>
+          <p class="card-desc">
+            Build traditional Korean hanok lattice window screens (<em>munsal</em> &amp; glowing <em>hanji</em> paper) with geometric wooden grids, flower carvings, and Lantern Glow!
+          </p>
+          <div class="feature-chips">
+            <span class="chip">🪟 Lattice Patterns</span>
+            <span class="chip">🌸 Kkot-sal Flowers</span>
+            <span class="chip">🏮 Lantern Glow</span>
+          </div>
+        </div>
+
+        <div class="card-cta">
+          <span class="cta-btn jade">Launch Changhoji Studio →</span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="landing-footer">
+      K-Architecture 3D Design · Elementary CAD &amp; 3D Printing Studio
+    </footer>
+  </div>
+</body>
+</html>
