@@ -39,6 +39,7 @@ export function initExportModal({
   const closeBtn = document.getElementById('btn-close-export');
   const nameInput = document.getElementById('inp-student-name');
   const classInput = document.getElementById('inp-student-class');
+  const titleInput = document.getElementById('inp-design-title');
   const previewEl = document.getElementById('export-filename-preview');
   const downloadBtn = document.getElementById('btn-export-local');
   const uploadBtn = document.getElementById('btn-export-upload');
@@ -56,8 +57,10 @@ export function initExportModal({
 
   function buildFilename() {
     const student = sanitizeSegment(nameInput.value);
-    const slug = getBaseSlug();
-    return student ? `${student}-${slug}.stl` : `${slug}.stl`;
+    const title = sanitizeSegment(titleInput?.value || '');
+    const fallback = sanitizeSegment(activity) || 'design';
+    const parts = [student, title || fallback].filter(Boolean);
+    return `${parts.join('-')}.stl`;
   }
 
   function updatePreview() {
@@ -88,6 +91,13 @@ export function initExportModal({
     setStatus('', '');
     try { localStorage.setItem('karch_student_name', nameInput.value); } catch {}
   });
+
+  if (titleInput) {
+    titleInput.addEventListener('input', () => {
+      updatePreview();
+      setStatus('', '');
+    });
+  }
 
   classInput.addEventListener('input', () => {
     try { localStorage.setItem('karch_student_class', classInput.value); } catch {}
